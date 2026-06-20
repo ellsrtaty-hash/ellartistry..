@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panda Butterfly Night Story 🤍</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:sans-serif;
+}
+
+body{
+overflow:hidden;
+height:100vh;
+}
+
+/* 🌙 BACKGROUND */
+#s1{background:linear-gradient(180deg,#0b1026,#050814);}
+#s2{background:linear-gradient(180deg,#0c1430,#070b1f);}
+#s3{background:linear-gradient(180deg,#101a3a,#050816);}
+#s4{background:linear-gradient(180deg,#0f1c3d,#060817);}
+#s5{background:linear-gradient(180deg,#0a1330,#040612);}
+#s6{background:linear-gradient(180deg,#0b1026,#050814);}
+#s7{background:linear-gradient(180deg,#070b1b,#03040c);}
+#s8{background:linear-gradient(180deg,#050814,#000000);}
+
+/* ✨ STAR FIELD */
+.scene::before{
+content:"";
+position:absolute;
+width:200%;
+height:200%;
+background-image:
+radial-gradient(white 1px, transparent 1px),
+radial-gradient(rgba(255,255,255,0.5) 1px, transparent 1px);
+background-size:50px 50px, 80px 80px;
+opacity:0.18;
+animation:stars 80s linear infinite;
+}
+
+@keyframes stars{
+from{transform:translateY(0);}
+to{transform:translateY(-500px);}
+}
+
+/* 🌫 SCENE */
+.scene{
+display:none;
+height:100vh;
+width:100%;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+position:relative;
+
+opacity:0;
+transform:scale(1.02);
+filter:blur(8px);
+transition:all 1s ease;
+}
+
+.scene.active{
+display:flex;
+opacity:1;
+transform:scale(1);
+filter:blur(0);
+}
+
+/* BUTTON */
+button{
+margin-top:15px;
+padding:12px 25px;
+border:none;
+border-radius:25px;
+background:#7c4dff;
+color:white;
+cursor:pointer;
+z-index:2;
+}
+
+/* 📜 TEXT INSIDE EFFECT */
+.text{
+font-size:18px;
+color:#fff;
+line-height:1.7;
+white-space:pre-line;
+max-width:340px;
+
+padding:18px 20px;
+border-radius:18px;
+
+background:rgba(255,255,255,0.07);
+border:1px solid rgba(255,255,255,0.18);
+backdrop-filter:blur(10px);
+
+box-shadow:
+inset 0 0 18px rgba(255,255,255,0.08),
+0 10px 25px rgba(0,0,0,0.25);
+
+margin-top:10px;
+min-height:60px;
+z-index:2;
+
+animation:textPop 0.6s ease;
+transform-origin:center;
+}
+
+@keyframes textPop{
+0%{
+opacity:0;
+transform:scale(0.9) translateY(10px);
+filter:blur(6px);
+}
+100%{
+opacity:1;
+transform:scale(1) translateY(0);
+filter:blur(0);
+}
+}
+
+/* 🏷 TITLE INSIDE EFFECT */
+h1,h2{
+color:white;
+z-index:2;
+
+padding:8px 14px;
+border-radius:12px;
+
+background:rgba(255,255,255,0.06);
+border:1px solid rgba(255,255,255,0.12);
+backdrop-filter:blur(8px);
+
+box-shadow:
+inset 0 0 12px rgba(255,255,255,0.08),
+0 8px 18px rgba(0,0,0,0.25);
+
+animation:titlePop 0.8s ease, floatTitle 4s ease-in-out infinite;
+transform-origin:center;
+}
+
+@keyframes titlePop{
+0%{
+opacity:0;
+transform:scale(0.9) translateY(10px);
+filter:blur(6px);
+}
+100%{
+opacity:1;
+transform:scale(1) translateY(0);
+filter:blur(0);
+}
+}
+
+@keyframes floatTitle{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-6px);}
+}
+
+/* 🌑 ASTRO */
+.astronaut{
+width:60px;
+height:80px;
+position:relative;
+animation:float 3s ease-in-out infinite;
+z-index:2;
+}
+
+@keyframes float{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-12px);}
+}
+
+.helmet{
+width:35px;
+height:35px;
+border-radius:50%;
+margin:auto;
+}
+
+.suit{
+width:25px;
+height:45px;
+margin:auto;
+border-radius:10px;
+}
+
+.pink .helmet{background:#ffd1e8;}
+.pink .suit{background:#ff4fa3;}
+
+.blue .helmet{background:#dfefff;}
+.blue .suit{background:#4fa8ff;}
+
+.glow{
+box-shadow:0 0 15px rgba(255,79,163,0.5);
+}
+
+/* 🪐 ORBIT */
+.orbit{
+position:relative;
+width:160px;
+height:160px;
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.orbit .astronaut{
+position:absolute;
+top:50%;
+left:50%;
+transform-origin:0 -70px;
+animation:orbit 6s linear infinite;
+}
+
+.orbit .astronaut:nth-child(2){
+animation-direction:reverse;
+}
+
+@keyframes orbit{
+from{transform:rotate(0deg) translateX(70px) rotate(0deg);}
+to{transform:rotate(360deg) translateX(70px) rotate(-360deg);}
+}
+
+/* 🌙 MOON */
+.moon{
+position:absolute;
+width:80px;
+height:80px;
+border-radius:50%;
+background:radial-gradient(circle at 30% 30%, #fff, #aab7ff);
+box-shadow:0 0 25px rgba(255,255,255,0.4);
+top:60px;
+right:60px;
+animation:moonFloat 6s ease-in-out infinite;
+z-index:1;
+}
+
+@keyframes moonFloat{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-10px);}
+}
+
+/* 💐 BOUQUET */
+.bouquet{
+position:absolute;
+width:40px;
+height:40px;
+background:radial-gradient(circle,#ffb3d9,#ff6fa8);
+border-radius:50%;
+box-shadow:0 0 12px rgba(255,111,168,0.6);
+z-index:2;
+animation:bouquetFloat 3s ease-in-out infinite;
+}
+
+.bouquet::before,
+.bouquet::after{
+content:"";
+position:absolute;
+width:20px;
+height:20px;
+background:#ffd1e8;
+border-radius:50%;
+}
+
+.bouquet::before{left:-10px;top:5px;}
+.bouquet::after{right:-10px;top:5px;}
+
+@keyframes bouquetFloat{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-6px);}
+}
+
+/* 🦋 BUTTERFLY */
+.butterfly{
+position:absolute;
+width:14px;
+height:14px;
+background:#c084fc;
+transform:rotate(45deg);
+animation:fly 7s linear forwards;
+opacity:0.8;
+}
+
+.butterfly::before,
+.butterfly::after{
+content:"";
+position:absolute;
+width:14px;
+height:14px;
+background:#e9d5ff;
+border-radius:50%;
+}
+
+.butterfly::before{left:-7px;}
+.butterfly::after{top:-7px;}
+
+@keyframes fly{
+0%{opacity:0; transform:translateY(0) rotate(45deg);}
+20%{opacity:1;}
+100%{opacity:0; transform:translateY(-900px) translateX(60px);}
+}
+
+/* 🌠 STAR */
+.star{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+box-shadow:0 0 6px white;
+animation:fall 2s linear forwards;
+z-index:1;
+}
+
+@keyframes fall{
+0%{transform:translateY(0);}
+100%{transform:translateY(600px) translateX(-200px);opacity:0;}
+}
+
+/* 🪐 MEET */
+.meet{
+display:flex;
+gap:40px;
+align-items:center;
+justify-content:center;
+}
+
+h1,h2{z-index:2;}
+
+</style>
+</head>
+
+<body>
+
+<div class="scene active" id="s1">
+<h1>🐼 aloooo arvaaa</h1>
+<p class="text" id="t1"></p>
+<button onclick="next(2)">Masuk</button>
+</div>
+
+<div class="scene" id="s2">
+<h2> happy Graduation🐼🤍</h2>
+<p class="text" id="t2"></p>
+<button onclick="next(3)">Lanjut</button>
+</div>
+
+<div class="scene" id="s3">
+<h2>🐼inii acuuu</h2>
+<div class="astronaut pink"><div class="helmet"></div><div class="suit"></div></div>
+<p class="text" id="t3"></p>
+<button onclick="next(4)">Lanjut</button>
+</div>
+
+<div class="scene" id="s4">
+<h2>💐This for you...</h2>
+
+<div class="moon"></div>
+
+<div class="meet">
+<div class="astronaut blue"><div class="helmet"></div><div class="suit"></div></div>
+<div class="bouquet"></div>
+<div class="astronaut pink"><div class="helmet"></div><div class="suit"></div></div>
+</div>
+
+<p class="text" id="t4"></p>
+<button onclick="next(5)">Lanjut</button>
+</div>
+
+<div class="scene" id="s5"><p class="text" id="t5"></p><button onclick="next(6)">Lanjut</button></div>
+<div class="scene" id="s6"><p class="text" id="t6"></p><button onclick="next(7)">Lanjut</button></div>
+<div class="scene" id="s7"><h2>🐼🌙</h2><p class="text" id="t7"></p><button onclick="next(8)">Lanjut</button></div>
+<div class="scene" id="s8"><h2>✨ 🤍 From Aku</h2><p class="text" id="t8"></p><button onclick="restart()">Ulangi</button></div>
+
+<script>
+
+let current=1;
+
+function next(n){
+document.getElementById("s"+current).classList.remove("active");
+current=n;
+document.getElementById("s"+current).classList.add("active");
+
+if(n>=5){
+document.querySelectorAll(".astronaut").forEach(a=>a.classList.add("glow"));
+}
+
+if(n===4){
+startStars();
+}
+
+typeText("t"+current,texts[current-1]);
+}
+
+function typeText(id,text,speed=35){
+let el=document.getElementById(id);
+let i=0;
+el.innerHTML="";
+function typing(){
+if(i<text.length){
+el.innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,speed);
+}
+}
+typing();
+}
+
+const texts=[
+"aku punya sesuatu buat kamu🌹take it easy, don't rush >< Semoga kamu suka.",
+"Hari ini bukan akhir dari perjalananmu, tapi awal dari babak baru yang lebih indah. Semoga setiap langkahmu dipenuhi keberhasilan, kebahagiaan, dan keberkahan. Terima kasih sudah berjuang sejauh ini. Aku bangga padamu, hari ini dan selamanya.sekali lagi Happy Graduation! 🎓🤍",
+"tebak ada apa hayoooo....",
+"mungkin sekarang buket ini cuma sekedar emoji,tapii santai aja buket asli nyaa dalam perjalanan",
+"makasii banyak udah bertahan sejauh ini yaa... untuk setiap lelah yang kamu tahan dan setiap ragu yang kamu lawan, itu semua bukti kekuatanmu sendiri.Berterima kasihlah pada dirimu sendiri, karena tanpa itu semua, kamu ga akan sampai di titik ini.Terus melangkah dan berbahagialah,kamu udah ngebuktiin kalau kamu mampu.",
+"🤍Eh iya... makasii telah menjadi bagian dari hidup ini, yang tanpa sadar membuatku menemukan versi terbaik dari diriku sendiri dan mengembalikan rasa hidup yang sempat meredup. Maaf kalau belum jadi yang terbaik, tapi di setiap langkah aku selalu ada usaha untuk terus bertumbuh. Aku berharap kamu tetap menjadi Arvaa yang aku kenal,sederhana, tulus, dan tidak kehilangan dirimu di tengah perubahan apa pun.",
+"Ini sudah sampe akhir...Aku ngga tau kamu bakal ngerasa apa setelah lihat semua ini.Tapi aku cuma mau kamu tahu satu hal kalau kamu itu berarti. 🤍 Di akhir ini, aku ingin kamu tahu bahwa aku beruntung pernah dan masih milikin kamu. Aku selalu jadi orang yang bangga atas semua pencapaianmu, sekecil apa pun itu. Aku akan selalu ada di sini, menunggu dan mendukungmu dari jauh maupun dekat...makasiii banyak udah dateng di hidup cewe yang berantakan banget inii ",
+"Akhirnya sampai di sini 🤍 makasii ya sudah mau baca sampai akhir.Aku nggak tahu gimana reaksi kamu nanti,tapi aku bener-bener bikin ini dengan niat baik 🌷Kalau kamu senyum dikit aja,itu udah lebih dari cukup buat aku.inii akuu bikin nyaa barengg ryzee lohh,ini bukan sesuatu yang besar apalagi sempurna tapi aku bener² niat dann excited buat bikin ini. last message:makasi udah jadi tempat pulang yang paling nyaman dan jadi notif yang selalu aku tunggu"
+];
+
+typeText("t1",texts[0]);
+
+function restart(){
+document.getElementById("s"+current).classList.remove("active");
+current=1;
+document.getElementById("s1").classList.add("active");
+typeText("t1",texts[0]);
+}
+
+/* butterflies */
+setInterval(()=>{
+let b=document.createElement("div");
+b.className="butterfly";
+b.style.left=Math.random()*100+"vw";
+b.style.bottom="-20px";
+document.body.appendChild(b);
+setTimeout(()=>b.remove(),7000);
+},400);
+
+/* stars */
+function startStars(){
+let interval=setInterval(()=>{
+let star=document.createElement("div");
+star.className="star";
+star.style.left=Math.random()*100+"vw";
+star.style.top="0px";
+document.getElementById("s4").appendChild(star);
+setTimeout(()=>star.remove(),2000);
+},120);
+
+setTimeout(()=>clearInterval(interval),4000);
+}
+
+</script>
+
+</body>
+</html>
